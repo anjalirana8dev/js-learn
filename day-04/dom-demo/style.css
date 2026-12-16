@@ -1,0 +1,12 @@
+body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+}
+body.dark {
+  background: #18181b;
+  color: #fafafa;
+}
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
