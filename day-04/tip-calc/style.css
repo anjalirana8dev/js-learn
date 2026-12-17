@@ -1,0 +1,26 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f4f5;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.calc {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 320px;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+  padding: 0.4rem;
+}
+
+.error {
+  color: red;
+}

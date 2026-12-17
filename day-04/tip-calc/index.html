@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css"/>
+    <title>Tip calculator</title>
+  </head>
+  <body>
+    <main class="calc">
+      <h1>Tip calculator</h1>
+      <label for="bill">Bill amount (₹)</label>
+      <input id="bill" type="number" min="0" step="1" />
+
+      <label for="tip">Tip %</label>
+      <input id="tip" type="range" min="0" max="30" value="10" />
+      <span id="tip-label">10%</span>
+
+      <label for="people">Split between</label>
+      <input id="people" type="number" min="1" value="1" />
+
+      <p>Tip: <strong id="tip-amount">₹0</strong></p>
+      <p>Each pays: <strong id="per-person">₹0</strong></p>
+      <p id="error" class="error" hidden></p>
+    </main>
+
+    <script src="app.js"></script>
+    
+  </body>
+</html>
