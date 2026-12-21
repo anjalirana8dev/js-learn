@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day-05 - DOM Recipe</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f5f5f4;
+        max-width: 420px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+
+      section {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        margin: 0 0 14px;
+        font-size: 16px;
+      }
+
+      .counter-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      #count {
+        font-size: 32px;
+        font-weight: bold;
+        color: #1f2937;
+      }
+
+      #count.green {
+        color: green;
+      }
+
+      button {
+        padding: 10px 18px;
+        font-size: 16px;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+      }
+
+      #plus {
+        background: #2563eb;
+        color: white;
+        border-color: #2563eb;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 75px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+        box-sizing: border-box;
+        resize: vertical;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+      }
+
+      textarea.red-border {
+        border-color: red;
+      }
+
+      #char-count {
+        text-align: right;
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: gray;
+      }
+
+      #char-count.red {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <h2>Click Counter</h2>
+      <div class="counter-row">
+        <button id="minus">-</button>
+        <span id="count">0</span>
+        <button id="plus">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Character Counter</h2>
+      <textarea id="text-input" placeholder="What's happening?"></textarea>
+      <p id="char-count">0 / 140</p>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
