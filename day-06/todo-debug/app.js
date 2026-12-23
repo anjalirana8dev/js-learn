@@ -36,7 +36,7 @@ function render() {
   // one listener on the list handles every task (event delegation)
   list.addEventListener("click", function (event) {
     if (event.target.classList.contains("delete")) {
-      const index = event.target.dataset.index;
+      const index = Number(event.target.dataset.index);
       tasks = tasks.filter(function (task, i) {
         return i !== index;
       });

@@ -60,3 +60,9 @@ Answer: filter() leaves the original array alone. To make the change stick we ha
 - **Fix:** I close `render()` at line 34 and moved `list.addEventListener("click", ...)` outside of `render()` so it run only one time.
 
 
+### Bug 3
+- **What I saw:** When I click on `×` button, nothing is happening and task is not deleting.
+- **Where:** `app.js` line 39 (`const index = event.target.dataset.index;`) and line 41 (`return i !== index;`).
+- **Why:** `dataset.index` gives a string like `"1"` but `i` is a number like `1`. Because we used `!==`, `1 !== "1"` is always `true`, so no task got removed.
+- **Fix:** I changed line 39 to `const index = Number(event.target.dataset.index);` so both become numbers.
+
