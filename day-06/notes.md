@@ -1,0 +1,37 @@
+## Snippet A
+Prediction: I think first console give string, second give false and third give true because dataset save value as string.
+Actual output: string, false, true.
+
+Question: Where could using li.dataset.index cause trouble?
+Answer: Because li.dataset.index is a string ("2") and not a number (2)comparing it with array index using === will give false and task will not match. Also if we add 1 like li.dataset.index + 1 will become "21" instead of 3. So we should convert it using Number(li.dataset.index) first.
+
+
+## Snippet B
+Prediction: I think both will print true.
+Actual output: undefined, true
+What I misunderstood: string cannot store extra property like .done so task.done give undefined. Object can store multiple values so task2.done give true.
+
+Question: What kind of value does a to-do item have to be?
+Answer: It must be an object because only object can remember both text and done status together.
+
+
+## Snippet C
+Prediction (Part 1): I think it will print 3 because setup() runs 3 times.
+Actual output (Part 1): 3
+Result: My prediction was correct.
+
+Prediction (Part 2): I think it will print 1 because same named function countClick is passed 3 times.
+Actual output (Part 2): 1
+Result: My prediction was correct.
+
+Question: Why are the two numbers different? Where in a program would calling addEventListener be dangerous?
+Answer: Part 1 give 3 because every time setup() runs it creates a new anonymous function so 3 listeners get added. Part 2 give 1 because it uses the same named function countClick so browser ignores duplicates. Calling addEventListener inside a function that runs many times is dangerous because one click can trigger the action many times.
+
+
+## Snippet D
+Prediction: I think both filter and splice will remove "y" from the original array.
+Actual output: a = ["x", "y", "z"], b = ["x", "z"] | c = ["x", "z"]
+What I misunderstood: filter() does not change the original array it return a new array. splice() directly changes the original array.
+
+Question: Which method leaves the original array alone? With that method, what do you have to do with the result for the change to stick?
+Answer: filter() leaves the original array alone. To make the change stick we have to save the returned new array back into the variable.
