@@ -35,3 +35,23 @@ What I misunderstood: filter() does not change the original array it return a ne
 
 Question: Which method leaves the original array alone? With that method, what do you have to do with the result for the change to stick?
 Answer: filter() leaves the original array alone. To make the change stick we have to save the returned new array back into the variable.
+
+
+
+
+## Exercise 2 - Step 1: Judge before you run
+
+- Add a task: I think it will show up properly in the list.
+- Click a task: I think a line will appear on the text (crossed out).
+- Click ×: I think that task will be removed from the list.
+- Suspicious line: None yet.
+
+### Bug 1
+- **What I saw:** When I add task, it is showing `undefined` instead of task name.
+- **Where:** `app.js` line 16 (`tasks.push(text);`)
+- **Why:** In `tasks` array we should push an object `{ text, done }` but code was pushing only string. So `task.text` is coming `undefined`.
+- **Fix:** I changed `tasks.push(text);` to `tasks.push({ text: text, done: false });`.
+
+
+
+

@@ -13,7 +13,7 @@ form.addEventListener("submit", function (event) {
   event.preventDefault();
   const text = input.value.trim();
   if (text === "") return;
-  tasks.push(text);
+  tasks.push({ text: text, done: false });
   render();
   input.value = "";
   input.focus();
