@@ -53,5 +53,10 @@ Answer: filter() leaves the original array alone. To make the change stick we ha
 - **Fix:** I changed `tasks.push(text);` to `tasks.push({ text: text, done: false });`.
 
 
+### Bug 2
+- **What I saw:** When I click on task text, line is not coming and task is not marking done.
+- **Where:** `app.js` line 35 to 50 (`list.addEventListener` is inside `render()`).
+- **Why:** Every time `render()` runs, it add one more click listener on list. After 1 first render and 3 tasks, there is 4 listeners so 1 click change `done` 4 times (`false → true → false → true → false`).
+- **Fix:** I close `render()` at line 34 and moved `list.addEventListener("click", ...)` outside of `render()` so it run only one time.
 
 

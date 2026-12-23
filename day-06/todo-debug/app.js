@@ -31,6 +31,7 @@ function render() {
   });
 
   count.textContent = tasks.length === 1 ? "1 task" : tasks.length + " tasks";
+}
 
   // one listener on the list handles every task (event delegation)
   list.addEventListener("click", function (event) {
@@ -49,6 +50,5 @@ function render() {
       render();
     }
   });
-}
 
 render();
