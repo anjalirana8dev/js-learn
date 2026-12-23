@@ -72,3 +72,15 @@ Answer: filter() leaves the original array alone. To make the change stick we ha
 - **Where:** `app.js` line 29 (`li.innerHTML = task.text + ...`).
 - **Why:** Using `innerHTML` with user input can run HTML or JS code.
 - **Fix:** I changed `innerHTML` to `textContent` and created the delete button using `document.createElement("button")`.
+
+
+## Step 4: Judging questions
+
+1. **Which bug would a quick test have missed? What test will I always run?**
+   A quick test like add one task and click it once will miss Bug 2 and Bug 4. Because Bug 2 only show properly when we add more task and click again and Bug 4 (`innerHTML`) only show if someone type HTML text. From now on I will always add multiple task click and delete them many times and also test with HTML input like `<b>Test</b>`.
+
+2. **The AI said "this works". Write one message back to it:**
+   No, this is not working properly. When I add task it show `undefined` clicking on task stop working after adding more tasks delete button do nothing because index is string instead of number and `innerHTML` is not safe for user text. Please fix these bugs.
+
+3. **Why are bugs that get worse over time the most dangerous ones to ship?**
+   Bug 2 get worse the more we use the app because every `render()` add one extra click listener. This type of bug look totally fine in starting so it pass quick test easily and then break later when real user use the app for long time.
