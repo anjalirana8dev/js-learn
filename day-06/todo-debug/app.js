@@ -26,29 +26,35 @@ function render() {
     const li = document.createElement("li");
     li.className = task.done ? "item done" : "item";
     li.dataset.index = index;
-    li.innerHTML = task.text + ' <button class="delete" data-index="' + index + '">×</button>';
+    li.textContent = task.text + " ";
+    const delBtn = document.createElement("button");
+    delBtn.className = "delete";
+    delBtn.dataset.index = index;
+    delBtn.textContent = "×";
+    li.append(delBtn);
+
     list.append(li);
   });
 
   count.textContent = tasks.length === 1 ? "1 task" : tasks.length + " tasks";
 }
 
-  // one listener on the list handles every task (event delegation)
-  list.addEventListener("click", function (event) {
-    if (event.target.classList.contains("delete")) {
-      const index = Number(event.target.dataset.index);
-      tasks = tasks.filter(function (task, i) {
-        return i !== index;
-      });
-      render();
-      return;
-    }
+// one listener on the list handles every task (event delegation)
+list.addEventListener("click", function (event) {
+  if (event.target.classList.contains("delete")) {
+    const index = Number(event.target.dataset.index);
+    tasks = tasks.filter(function (task, i) {
+      return i !== index;
+    });
+    render();
+    return;
+  }
 
-    if (event.target.tagName === "LI") {
-      const task = tasks[event.target.dataset.index];
-      task.done = !task.done;
-      render();
-    }
-  });
+  if (event.target.tagName === "LI") {
+    const task = tasks[event.target.dataset.index];
+    task.done = !task.done;
+    render();
+  }
+});
 
 render();

@@ -66,3 +66,9 @@ Answer: filter() leaves the original array alone. To make the change stick we ha
 - **Why:** `dataset.index` gives a string like `"1"` but `i` is a number like `1`. Because we used `!==`, `1 !== "1"` is always `true`, so no task got removed.
 - **Fix:** I changed line 39 to `const index = Number(event.target.dataset.index);` so both become numbers.
 
+
+### Bug 4
+- **What I saw:** When I add HTML like `<b>Test</b>` it shows as bold HTML instead of plain text.
+- **Where:** `app.js` line 29 (`li.innerHTML = task.text + ...`).
+- **Why:** Using `innerHTML` with user input can run HTML or JS code.
+- **Fix:** I changed `innerHTML` to `textContent` and created the delete button using `document.createElement("button")`.
