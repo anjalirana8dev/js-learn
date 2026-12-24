@@ -71,6 +71,7 @@ Answer: filter() leaves the original array alone. To make the change stick we ha
 - **What I saw:** When I add HTML like `<b>Test</b>` it shows as bold HTML instead of plain text.
 - **Where:** `app.js` line 29 (`li.innerHTML = task.text + ...`).
 - **Why:** Using `innerHTML` with user input can run HTML or JS code.
+- **Who gets hurt (XSS):** In a real app like a shared list, text can come from another person. With `innerHTML` their code runs in my browser and can harm my account. This attack is called XSS (cross-site scripting).
 - **Fix:** I changed `innerHTML` to `textContent` and created the delete button using `document.createElement("button")`.
 
 
@@ -84,3 +85,13 @@ Answer: filter() leaves the original array alone. To make the change stick we ha
 
 3. **Why are bugs that get worse over time the most dangerous ones to ship?**
    Bug 2 get worse the more we use the app because every `render()` add one extra click listener. This type of bug look totally fine in starting so it pass quick test easily and then break later when real user use the app for long time.
+
+
+
+## Follow-up question: `tasks["1"]` vs `Number(...)`
+
+- **Question:** Why did delete code need `Number(...)`, but the "done" code (`tasks[event.target.dataset.index]`) worked with string?
+- **Answer:** Because in JavaScript `tasks["1"]` still give the item at index 1 so it work fine even with string `"1"`. But in delete code we use `!==`, which check both value and type. Number `1` and string `"1"` are different types so `1 !== "1"` is always true and nothing get deleted. That is why we need to convert it using `Number(...)`.
+
+
+
